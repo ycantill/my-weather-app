@@ -1,0 +1,96 @@
+// Palette from the original design.
+$white: #eaebee;
+$gray: #a9b1c0; // lighter than the original #7a8498 so it reaches 4.5:1 on the indigo background
+$indigo: #0d2242;
+$cyan: #60c1c6;
+
+:host {
+  display: block;
+}
+
+.forecast {
+  background-color: $indigo;
+  border-radius: 16px;
+  color: $white;
+  padding: 32px 20px 20px;
+}
+
+p,
+h2 {
+  margin: 0;
+}
+
+.now {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-bottom: 20px;
+}
+
+.information {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 200px;
+}
+
+.location {
+  font-size: 24px;
+  font-weight: 400;
+
+  .name {
+    color: $cyan;
+  }
+
+  .region {
+    color: $gray;
+    display: block;
+    font-size: 16px;
+    margin-top: 4px;
+  }
+}
+
+.temperature {
+  font-size: 56px;
+  line-height: 1;
+}
+
+.max-min {
+  display: flex;
+  gap: 8px;
+
+  .low {
+    color: $gray;
+  }
+}
+
+.icon {
+  align-self: center;
+  flex: 1;
+  font-size: 120px;
+  min-width: 120px;
+  text-align: center;
+}
+
+.daily {
+  border-top: 2px solid $white;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  list-style: none;
+  margin: 0;
+  padding: 20px 0 0;
+}
+
+.day {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 100px;
+
+  .material-symbols-outlined {
+    font-size: 48px;
+  }
+}

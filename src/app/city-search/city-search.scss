@@ -1,0 +1,17 @@
+:host {
+  display: block;
+}
+
+.search {
+  width: 100%;
+}
+
+.region {
+  margin-left: 8px;
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 0.875em;
+}
+
+.invalid {
+  color: var(--mat-sys-error);
+}

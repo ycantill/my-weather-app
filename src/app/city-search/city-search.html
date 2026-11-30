@@ -1,0 +1,32 @@
+<mat-form-field appearance="outline" class="search" subscriptSizing="dynamic">
+  <mat-label>Search for a city</mat-label>
+  <input
+    matInput
+    type="search"
+    autocomplete="off"
+    [formControl]="search"
+    [matAutocomplete]="cityOptions"
+  />
+  <mat-autocomplete
+    #cityOptions="matAutocomplete"
+    [displayWith]="displayCity"
+    (optionSelected)="select($event)"
+  >
+    @for (city of found() ?? []; track city.id) {
+      <mat-option [value]="city">
+        <span class="city">{{ city.name }}</span>
+        @if (city.region) {
+          <span class="region">{{ city.region }}</span>
+        }
+      </mat-option>
+    }
+  </mat-autocomplete>
+  @if (hasDigits()) {
+    <mat-hint class="invalid">A city name can't have numbers.</mat-hint>
+  } @else if (cities.error()) {
+    <mat-hint class="invalid">Couldn't reach the city search. Check your connection and keep typing to retry.</mat-hint>
+  } @else if (found()?.length === 0) {
+    <mat-hint>No cities found. Check the spelling.</mat-hint>
+  }
+</mat-form-field>
+<p class="sr-only" aria-live="polite">{{ status() }}</p>
