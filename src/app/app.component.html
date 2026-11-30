@@ -1,9 +1,0 @@
-<mat-grid-list cols="1" rowHeight="fit" class="container">
-  <app-geolocation-search
-    (onGeoLocationSelected)="onGeoLocationSelected($event)"
-  ></app-geolocation-search>
-  <app-forecast-card
-    *ngIf="forecast$ | async as forecast"
-    [forecast]="forecast"
-  ></app-forecast-card>
-</mat-grid-list>
