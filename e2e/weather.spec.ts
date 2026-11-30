@@ -99,6 +99,20 @@ test('opens without internet after the first visit (Angular service worker)', as
       await new Promise((r) => navigator.serviceWorker.addEventListener('controllerchange', r, { once: true }));
     }
   });
+  // The Angular service worker takes control first and caches the app in the background:
+  // wait until index.html and the scripts are really stored before going offline.
+  await expect
+    .poll(
+      () =>
+        page.evaluate(async () => {
+          const names = (await caches.keys()).filter((n) => n.includes(':assets:app:cache'));
+          const urls = (await Promise.all(names.map(async (n) => (await caches.open(n)).keys()))).flat().map((r) => r.url);
+          return urls.some((u) => u.endsWith('/index.html')) && urls.some((u) => u.endsWith('.js'));
+        }),
+      { timeout: 20_000 },
+    )
+    .toBe(true);
+
   await context.setOffline(true);
   await page.reload();
   await expect(page.getByRole('heading', { name: 'My Weather App' })).toBeVisible();
